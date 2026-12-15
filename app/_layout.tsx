@@ -1,16 +1,21 @@
+import { Stack } from 'expo-router';
+import { View, StyleSheet } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
-import Header from './components/Header';
-import Home from './pages/home';
-import Footer from './components/Footer';
 
-export default function App() {
-  return (
+import Header from '../components/Header';
+import Footer from '../components/Footer';
+
+function Layout() {
+    return (
     <View style={styles.container}>
       <Header />
-
+      
       <View style={styles.content}>
-        <Home />
+        <Stack
+          screenOptions={{
+            headerShown: false,
+          }}
+        />
       </View>
 
       <Footer />
@@ -18,6 +23,8 @@ export default function App() {
     </View>
   );
 }
+
+export default Layout
 
 const styles = StyleSheet.create({
   container: {
