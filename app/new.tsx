@@ -2,7 +2,7 @@ import { StyleSheet, Text, View, Pressable } from 'react-native';
 import { useState } from 'react';
 import { router } from 'expo-router';
 
-function Header()
+function New()
 {
     const [ingredient, setingredient] = useState<string[]>([]);
     const [etapes, setetapes] = useState<string[]>([]);
@@ -131,7 +131,7 @@ function Header()
     );
 }
 
-export default Header
+export default New
 
 const styles_header = StyleSheet.create({
     header: {

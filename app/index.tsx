@@ -14,13 +14,13 @@ function Home()
                         <Text>newPage</Text>
                     </View>
                 </Pressable>
-                <Pressable style={styles.item} onPress={() => router.push('/')}>
+                <Pressable style={styles.item} onPress={() => router.push('/dossier')}>
                     <View style={styles.icone}>
                         <Text>dossier</Text>
                     </View>
                 </Pressable>
 
-                <Pressable style={styles.item} onPress={() => router.push('/')}>
+                <Pressable style={styles.item} onPress={() => router.push('/parametre')}>
                     <View style={styles.icone}>
                         <Text>parametres</Text>
                     </View>

@@ -1,14 +1,19 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View, Pressable } from 'react-native';
+import { router } from 'expo-router';
 
 function header()
 {
-    return(
-        <View style={styles.header}>
-            <Text>Accueil</Text>
-            <Text style={styles.title}>Cookwaii</Text>
-            <Text>Thème</Text>
-        </View>
-    );
+  return(
+      <View style={styles.header}>
+          <Pressable onPress={() => router.push('/')}>
+                  <View>    
+                      <Text>Accueil</Text>
+                  </View>
+              </Pressable>
+          <Text style={styles.title}>Cookwaii</Text>
+          <Text>Thème</Text>
+      </View>
+  );
 }
 
 export default header
