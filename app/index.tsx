@@ -9,18 +9,18 @@ function Home()
                 <Text>slogan</Text>
             </View>
             <View style={styles.liste}>
-                <Pressable onPress={() => router.push('/new')}>
+                <Pressable style={styles.item} onPress={() => router.push('/new')}>
                     <View style={styles.icone}>    
                         <Text>newPage</Text>
                     </View>
                 </Pressable>
-                <Pressable onPress={() => router.push('/')}>
+                <Pressable style={styles.item} onPress={() => router.push('/')}>
                     <View style={styles.icone}>
                         <Text>dossier</Text>
                     </View>
                 </Pressable>
 
-                <Pressable onPress={() => router.push('/')}>
+                <Pressable style={styles.item} onPress={() => router.push('/')}>
                     <View style={styles.icone}>
                         <Text>parametres</Text>
                     </View>
@@ -43,12 +43,14 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-around',
   },
+  item: {
+    width: '20%'
+  },
   icone: {
     borderWidth: 1,
     borderColor: 'black',
-    width: 400,
-    height: 400,
     alignItems: 'center',
-    justifyContent: 'center'
+    justifyContent: 'center',
+    aspectRatio: 1,
   },
 });
