@@ -1,0 +1,29 @@
+import { StyleSheet, Text, View } from 'react-native';
+
+function header()
+{
+    return(
+        <View style={styles.header}>
+            <Text>Accueil</Text>
+            <Text style={styles.title}>Cookwaii</Text>
+            <Text>Thème</Text>
+        </View>
+    );
+}
+
+export default header
+
+const styles = StyleSheet.create({
+  header: {
+    flexDirection: 'row',
+    justifyContent: 'space-around',
+    borderBottomWidth: 2,
+    borderBottomColor: '',
+    padding: 30,
+    alignItems: 'center'
+  },
+  title: {
+    padding: 10,
+    fontSize: 20,
+  }
+});
