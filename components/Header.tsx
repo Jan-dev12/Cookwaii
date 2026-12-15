@@ -22,8 +22,8 @@ const styles = StyleSheet.create({
   header: {
     flexDirection: 'row',
     justifyContent: 'space-around',
-    borderBottomWidth: 2,
-    borderBottomColor: '',
+    borderBottomWidth: 3,
+    borderBottomColor: '#DE9DD1',
     padding: 30,
     alignItems: 'center'
   },

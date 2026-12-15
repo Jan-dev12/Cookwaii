@@ -14,10 +14,11 @@ export default footer
 
 const styles = StyleSheet.create({
     footer: {
-        borderWidth: 1,
         flexDirection: 'row',
         justifyContent: 'space-around',
         height: 80,
-        alignItems: 'center'
+        alignItems: 'center',
+        borderTopWidth: 3,
+        borderTopColor: '#dda4d3',
     }
 });

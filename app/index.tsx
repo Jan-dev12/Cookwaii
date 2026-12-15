@@ -4,7 +4,7 @@ import { router } from 'expo-router';
 function Home()
 {
     return(
-        <View>
+        <View style ={styles.home}>
             <View style={styles.slogan}>
                 <Text>slogan</Text>
             </View>
@@ -34,6 +34,10 @@ function Home()
 export default Home
 
 const styles = StyleSheet.create({
+  home: {
+    backgroundColor: '#f3e5f8',
+    height: '100%',
+  },
   slogan: {
     alignItems: 'center',
     height: 200,
@@ -45,12 +49,12 @@ const styles = StyleSheet.create({
   },
   item: {
     width: '20%'
+    
   },
   icone: {
-    borderWidth: 1,
-    borderColor: 'black',
     alignItems: 'center',
     justifyContent: 'center',
     aspectRatio: 1,
+    backgroundColor: '#DE9DD1'
   },
 });

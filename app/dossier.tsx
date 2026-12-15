@@ -73,24 +73,25 @@ export default Dossier
 const styles = StyleSheet.create({
     contenu: {
         height: '100%',
-        flexDirection: 'row'
+        flexDirection: 'row',
+        backgroundColor: '#f3e5f8'
     },
     dossiers: {
-        borderWidth: 1,
         flex: 1,
         flexDirection: 'row'
     },
     dossier: {
-        borderWidth: 1,
+        borderEndWidth: 3,
         flex: 1,
+        borderColor: '#dda4d3',
     },
     fiches1: {
-        borderWidth: 1,
-        height: '10%'
+        height: '10%',
+        justifyContent: 'center',
     },
     fiches2: {
-        borderWidth: 1,
-        height: '10%'
+        height: '10%',
+        justifyContent: 'center',
     },
     image: {
         flex: 1,
@@ -98,14 +99,13 @@ const styles = StyleSheet.create({
         alignItems: 'center',
     },
     photo: {
-        borderWidth: 1,
-        borderColor: 'red',
+        backgroundColor: '#E8D9F7',
         height: '80%',
         width: '80%',
         justifyContent: 'center',
         alignItems: 'center',
     },
     actif: {
-        backgroundColor: '#ddd',
+        backgroundColor: '#E8D9F7',
     },
 })

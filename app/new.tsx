@@ -1,6 +1,7 @@
 import { StyleSheet, Text, View, Pressable } from 'react-native';
 import { useState } from 'react';
 import { router } from 'expo-router';
+import { ScrollView } from 'react-native';
 
 function New()
 {
@@ -9,6 +10,7 @@ function New()
     const [astuces, setastuces] = useState<string[]>([]);
 
     return(
+        <ScrollView contentContainerStyle={{ padding: 16 }}>
         <View>
             <View style={styles_header.header}>
                 <View style={styles_header.titres}>
@@ -127,7 +129,7 @@ function New()
             </View>
             
         </View>
-        
+        </ScrollView>
     );
 }
 
