@@ -1,37 +1,51 @@
 import { useWindowDimensions, Pressable, Text, View, StyleSheet } from 'react-native';
 import { router } from 'expo-router';
+import { sauvegarderFiche, listerFiches } from '../services/stockage';
 
 function Home()
 {
-    const { width } = useWindowDimensions();
-    const grandEcran = width >= 768;
-    
-    return(
-        <View style ={styles.home}>
-            <View style={styles.slogan}>
-                <Text>slogan</Text>
-            </View>
-            <View style={[styles.liste_ligne, grandEcran ? styles.liste_ligne : styles.liste_colonne]}>
-                <Pressable style={[styles.item_ligne, grandEcran ? styles.item_ligne : styles.item_colonne]} onPress={() => router.push('/new')}>
-                    <View style={styles.icone}>    
-                        <Text>newPage</Text>
-                    </View>
-                </Pressable>
-                <Pressable style={[styles.item_ligne, grandEcran ? styles.item_ligne : styles.item_colonne]} onPress={() => router.push('/dossier')}>
-                    <View style={styles.icone}>
-                        <Text>dossier</Text>
-                    </View>
-                </Pressable>
+  const { width } = useWindowDimensions();
+  const grandEcran = width >= 768;
+  
+  return(
+    <View style ={styles.home}>
 
-                <Pressable style={[styles.item_ligne, grandEcran ? styles.item_ligne : styles.item_colonne]} onPress={() => router.push('/parametre')}>
-                    <View style={styles.icone}>
-                        <Text>parametres</Text>
-                    </View>
-                </Pressable>
-
+      <View style={styles.slogan}>
+          <Text>slogan</Text>
+      </View>
+      
+      <View style={[styles.liste_ligne, grandEcran ? styles.liste_ligne : styles.liste_colonne]}>
+        
+        <Pressable 
+          style={[styles.item_ligne, grandEcran ? styles.item_ligne : styles.item_colonne]} 
+          onPress={() => router.push('/new')}
+        >
+            <View style={styles.icone}>    
+                <Text>newPage</Text>
             </View>
-        </View>
-    );
+        </Pressable>
+
+        <Pressable 
+          style={[styles.item_ligne, grandEcran ? styles.item_ligne : styles.item_colonne]} 
+          onPress={() => router.push('/dossier')}
+        >
+            <View style={styles.icone}>
+                <Text>dossier</Text>
+            </View>
+        </Pressable>
+
+        <Pressable 
+          style={[styles.item_ligne, grandEcran ? styles.item_ligne : styles.item_colonne]} 
+          onPress={() => router.push('/parametre')}
+        >
+            <View style={styles.icone}>
+                <Text>parametres</Text>
+            </View>
+        </Pressable>
+
+      </View>
+    </View>
+  );
 }
 
 export default Home

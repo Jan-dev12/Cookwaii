@@ -1,21 +1,27 @@
-import { useWindowDimensions, Pressable, Text, View, StyleSheet } from 'react-native';
-import { useState } from 'react';
-import { router } from 'expo-router';
+import { useWindowDimensions, Pressable, Text, View, StyleSheet, ScrollView } from 'react-native';
+import { useState, useCallback } from 'react';
+import { router, useFocusEffect } from 'expo-router';
 
-const donnees: Record<string, string[]> = {
-    fruits: ['pomme', 'poire', 'banane', 'orange', 'fraise'],
-    legumes: ['carotte', 'poireau', 'courgette'],
-    viandes: ['poulet', 'boeuf'],
-};
+import { listerFiches, Fiche } from '../services/stockage';
 
 function Dossier()
 {
-    const [selection, setSelection] = useState<string | null>(null);
-    const [fiche, setFiche] = useState<string | null>(null);
+    const [fiches, setFiches] = useState<Fiche[]>([]);
+    const [selection, setSelection] = useState<string | null>(null);      
+    const [ficheChoisie, setFicheChoisie] = useState<Fiche | null>(null);
+
+    useFocusEffect(
+    useCallback(() => {
+        listerFiches().then(setFiches);
+    }, [])
+    );
+
+    const dossiers = [...new Set(fiches.map((f) => f.dossier))];
+    const contenu = fiches.filter((f) => f.dossier === selection);
 
     const choisirDossier = (nom: string) => {
         setSelection(nom);
-        setFiche(null);
+        setFicheChoisie(null);
     };
 
     const { width } = useWindowDimensions();
@@ -24,47 +30,53 @@ function Dossier()
     return(
         <View style={[styles.contenu_lignes, grandEcran ? styles.contenu_lignes : styles.contenu_colonnes]}>
             <View style={styles.dossiers}>
-                <View style={styles.dossier}>
-                    {Object.keys(donnees).map((nom) => (
-                        <Pressable
-                            key={nom}
-                            style={[styles.fiches1, selection === nom && styles.actif]}
-                            onPress={() => setSelection(nom)}
-                        >
-                            <Text>{nom}</Text>
-                        </Pressable>
-                    ))}
-                </View>
-
-                <View style={styles.dossier}>
-                    {selection === null ? (
-                        <Text>Choisis un dossier</Text>
+                <ScrollView style={styles.dossier}>
+                    {dossiers.length === 0 ? (
+                        <Text style={styles.vide}>Aucune fiche pour l'instant</Text>
                     ) : (
-                        donnees[selection].map((item, index) => (
-                        <Pressable
-                            key={index}
-                            style={[styles.fiches2, fiche === item && styles.actif]}
-                            onPress={() => setFiche(item)}
-                        >
-                            <Text>{item}</Text>
-                        </Pressable>
+                        dossiers.map((nom) => (
+                            <Pressable
+                                key={nom}
+                                style={[styles.fiches1, selection === nom && styles.actif]}
+                                onPress={() => choisirDossier(nom)}
+                            >
+                                <Text>{nom}</Text>
+                            </Pressable>
                         ))
                     )}
-                </View>
+                </ScrollView>
+
+                <ScrollView style={styles.dossier}>
+                    {selection === null ? (
+                        <Text style={styles.vide}>Choisis un dossier</Text>
+                    ) : (
+                        contenu.map((f) => (
+                            <Pressable
+                                key={f.id}
+                                style={[styles.fiches2, ficheChoisie?.id === f.id && styles.actif]}
+                                onPress={() => setFicheChoisie(f)}
+                            >
+                                <Text>{f.nom}</Text>
+                            </Pressable>
+                        ))
+                    )}
+                </ScrollView>
             </View>
 
             <View style={styles.image}>
                 <Pressable
                     style={styles.photo}
-                    disabled={fiche === null}
+                    disabled={ficheChoisie === null}
                     onPress={() =>
-                    router.push({
-                        pathname: '/fiche',
-                        params: { dossier: selection, nom: fiche },
-                    })
+                        ficheChoisie &&
+                        router.push({
+                            pathname: '/fiche',
+                            params: { id: ficheChoisie.id },
+                        })
                     }
                 >
-                    <Text>{fiche ?? 'image'}</Text>
+                    <Text>{ficheChoisie?.icone ?? ''}</Text>
+                    <Text>{ficheChoisie?.nom ?? 'image'}</Text>
                 </Pressable>
             </View>
         </View>
@@ -74,6 +86,9 @@ function Dossier()
 export default Dossier
 
 const styles = StyleSheet.create({
+    vide: {
+        padding: 12,
+    },
     contenu_lignes: {
         height: '100%',
         flexDirection: 'row',
@@ -93,12 +108,12 @@ const styles = StyleSheet.create({
         borderColor: '#dda4d3',
     },
     fiches1: {
-        height: '10%',
+        height: 60,
         justifyContent: 'center',
         padding: 5,
     },
     fiches2: {
-        height: '10%',
+        height: 60,
         justifyContent: 'center',
         padding: 5,
     },

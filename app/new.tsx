@@ -1,10 +1,15 @@
-import { useWindowDimensions, StyleSheet, Text, View, Pressable } from 'react-native';
+import { useWindowDimensions, StyleSheet, Text, View, Pressable, ScrollView, TextInput } from 'react-native';
 import { useState } from 'react';
 import { router } from 'expo-router';
-import { ScrollView } from 'react-native';
+
+import { sauvegarderFiche } from '../services/stockage';
 
 function New()
 {
+    const [nom, setNom] = useState('');
+    const [dossier, setDossier] = useState('');
+    const [erreur, setErreur] = useState('');
+
     const [ingredient, setingredient] = useState<string[]>([]);
     const [etapes, setetapes] = useState<string[]>([]);
     const [astuces, setastuces] = useState<string[]>([]);
@@ -15,20 +20,50 @@ function New()
     const { width } = useWindowDimensions();
     const grandEcran = width >= 768;
 
+    // modifie une ligne d'une liste
+    const modifier = (liste: string[], setListe: (l: string[]) => void, index: number, texte: string) => {
+    const copie = [...liste];
+    copie[index] = texte;
+    setListe(copie);
+    };
+
+    const valider = async () => {
+    if (nom.trim() === '') {
+        setErreur('Donne un nom à la fiche');
+        return;
+    }
+    setErreur('');
+
+    await sauvegarderFiche({
+        id: Date.now().toString(),
+        nom: nom.trim(),
+        dossier: dossier.trim() || 'Sans dossier',
+        icone: choix,
+        ingredients: ingredient.filter((x) => x.trim() !== ''),
+        etapes: etapes.filter((x) => x.trim() !== ''),
+        astuces: astuces.filter((x) => x.trim() !== ''),
+    });
+
+    router.replace('/dossier');
+    };
+
     return(
         <ScrollView style= {styles_header.generals} contentContainerStyle={{ padding: 16 }}>
         <View style= {styles_header.general}>
             <View style={[styles_header.header_lignes, grandEcran ? styles_header.header_lignes : styles_header.header_colonnes]}>
                 <View style={[styles_header.titres_lignes, grandEcran ? styles_header.titres_lignes : styles_header.titres_colonnes]}>
                     <View style={styles_header.titre}>
-                        <Text>titre</Text>
+                        <TextInput style={styles_contenu.champ} value={nom} onChangeText={setNom} placeholder="Titre de la fiche" />
+                    </View>
+                    <View style={styles_header.titre}>
+                        <TextInput style={styles_contenu.champ} value={dossier} onChangeText={setDossier} placeholder="Dossier (ex : Desserts)" />
                     </View>
                 </View>
                 <View style={[styles_header.icones_lignes, grandEcran ? styles_header.icones_lignes : styles_header.icones_colonnes]}>
                     <View style={styles_header.icone}>
                         <Text>{choix}</Text>
                         <View style={styles_header.favori}>
-                            <Text>favori</Text>
+                            <Text style={{ opacity: 0 }}>favori</Text>
                         </View>
                     </View>
                 </View>
@@ -57,14 +92,20 @@ function New()
                     </View>
                     <View style= {styles_contenu.pages}>
                         {ingredient.map((item, index) => (
-                            <View style= {styles_contenu.page} key={index}>
-                                <Text>. {item}</Text>
+                            <View style={[styles_contenu.page, styles_contenu.ligne_saisie]} key={index}>
+                                <Text>. </Text>
+                                <TextInput
+                                    style={styles_contenu.champ_ligne}
+                                    value={item}
+                                    onChangeText={(t) => modifier(ingredient, setingredient, index, t)}
+                                    placeholder={`Ingrédient ${index + 1}`}
+                                />
                             </View>
                         ))}
                         <View style= {[styles_contenu.boutons_lignes, grandEcran ? styles_contenu.boutons_lignes : styles_contenu.boutons_colonnes]}>
                             <Pressable 
                                 style= {styles_contenu.bouton} 
-                                onPress={() => setingredient([...ingredient, 'nouvelle ingredient'])}
+                                onPress={() => setingredient([...ingredient, ''])}
                             >
                                 <Text>+</Text>
                             </Pressable>
@@ -88,14 +129,20 @@ function New()
                     </View>
                     <View style= {styles_contenu.pages}>
                         {etapes.map((item, index) => (
-                            <View style= {styles_contenu.page} key={index}>
-                                <Text>{index + 1}. {item}</Text>
+                            <View style={[styles_contenu.page]} key={index}>
+                                <Text>{index + 1}.</Text>
+                                <TextInput
+                                    style={styles_contenu.champ_ligne}
+                                    value={item}
+                                    onChangeText={(t) => modifier(etapes, setetapes, index, t)}
+                                    placeholder={`Etapes ${index + 1}`}
+                                />
                             </View>
                         ))}
                         <View style= {styles_contenu.boutons_lignes}>
                             <Pressable 
                                 style= {styles_contenu.bouton} 
-                                onPress={() => setetapes([...etapes, 'nouvelle étapes'])}
+                                onPress={() => setetapes([...etapes, ''])}
                             >
                                 <Text>+</Text>
                             </Pressable>
@@ -119,14 +166,20 @@ function New()
                     </View>
                     <View style= {styles_contenu.pages}>
                         {astuces.map((item, index) => (
-                            <View style= {styles_contenu.page} key={index}>
-                                <Text>. {item}</Text>
+                            <View style={[styles_contenu.page]} key={index}>
+                                <Text>. </Text>
+                                <TextInput
+                                    style={styles_contenu.champ_ligne}
+                                    value={item}
+                                    onChangeText={(t) => modifier(astuces, setastuces, index, t)}
+                                    placeholder={`Astuces ${index + 1}`}
+                                />
                             </View>
                         ))}
                         <View style= {styles_contenu.boutons_lignes}>
                             <Pressable 
                                 style= {styles_contenu.bouton} 
-                                onPress={() => setastuces([...astuces, 'nouvelle astuces'])}
+                                onPress={() => setastuces([...astuces, ''])}
                             >
                                 <Text>+</Text>
                             </Pressable>
@@ -142,11 +195,12 @@ function New()
                
             </View>
 
+            {erreur !== '' && <Text style={{ color: 'red', textAlign: 'center' }}>{erreur}</Text>}
             <View style={styles_contenu.boutons_lignes}>
                 <Pressable style= {styles_contenu.bouton} onPress={() => router.push('/')}>
                     <Text>X</Text>
                 </Pressable>
-                <Pressable style= {styles_contenu.bouton}>
+                <Pressable style= {styles_contenu.bouton} onPress={valider}>
                     <Text>O</Text>
                 </Pressable>
             </View>
@@ -206,8 +260,6 @@ const styles_header = StyleSheet.create({
         marginVertical: 50,
     },
     favori: {
-        borderColor: 'yellow',
-        borderWidth: 1,
         height: 50,
         width: 50,
         marginHorizontal: 20,
@@ -251,6 +303,18 @@ const styles_header = StyleSheet.create({
 })
 
 const styles_contenu = StyleSheet.create({
+    ligne_saisie: {
+        flexDirection: 'row',
+        alignItems: 'center',
+    },
+    champ_ligne: {
+        flex: 1,
+        padding: 6,
+    },
+    champ: {
+        padding: 6,
+        borderWidth: 1,
+    },
     contenus: {
         alignItems: 'center',
         marginBottom: 40,
@@ -284,7 +348,9 @@ const styles_contenu = StyleSheet.create({
     },
     page: {
         margin: 5,
-        padding: 10
+        padding: 10,
+        flexDirection: 'row',
+        alignItems: 'center'
     },
     ligne_continue: {
         flexDirection: 'row',
