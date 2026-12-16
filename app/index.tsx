@@ -1,26 +1,29 @@
-import { Pressable, Text, View, StyleSheet } from 'react-native';
+import { useWindowDimensions, Pressable, Text, View, StyleSheet } from 'react-native';
 import { router } from 'expo-router';
 
 function Home()
 {
+    const { width } = useWindowDimensions();
+    const grandEcran = width >= 768;
+    
     return(
         <View style ={styles.home}>
             <View style={styles.slogan}>
                 <Text>slogan</Text>
             </View>
-            <View style={styles.liste}>
-                <Pressable style={styles.item} onPress={() => router.push('/new')}>
+            <View style={[styles.liste_ligne, grandEcran ? styles.liste_ligne : styles.liste_colonne]}>
+                <Pressable style={[styles.item_ligne, grandEcran ? styles.item_ligne : styles.item_colonne]} onPress={() => router.push('/new')}>
                     <View style={styles.icone}>    
                         <Text>newPage</Text>
                     </View>
                 </Pressable>
-                <Pressable style={styles.item} onPress={() => router.push('/dossier')}>
+                <Pressable style={[styles.item_ligne, grandEcran ? styles.item_ligne : styles.item_colonne]} onPress={() => router.push('/dossier')}>
                     <View style={styles.icone}>
                         <Text>dossier</Text>
                     </View>
                 </Pressable>
 
-                <Pressable style={styles.item} onPress={() => router.push('/parametre')}>
+                <Pressable style={[styles.item_ligne, grandEcran ? styles.item_ligne : styles.item_colonne]} onPress={() => router.push('/parametre')}>
                     <View style={styles.icone}>
                         <Text>parametres</Text>
                     </View>
@@ -43,12 +46,21 @@ const styles = StyleSheet.create({
     height: 200,
     justifyContent: 'center',
   },
-  liste: {
+  liste_ligne: {
     flexDirection: 'row',
     justifyContent: 'space-around',
   },
-  item: {
+  liste_colonne: {
+    flexDirection: 'column',
+    alignItems: 'center',
+    height: '60%'
+  },
+  item_ligne: {
     width: '20%'
+    
+  },
+  item_colonne: {
+    width: 100
     
   },
   icone: {

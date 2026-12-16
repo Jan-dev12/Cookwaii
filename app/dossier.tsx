@@ -1,4 +1,4 @@
-import { Pressable, Text, View, StyleSheet } from 'react-native';
+import { useWindowDimensions, Pressable, Text, View, StyleSheet } from 'react-native';
 import { useState } from 'react';
 import { router } from 'expo-router';
 
@@ -18,8 +18,11 @@ function Dossier()
         setFiche(null);
     };
 
+    const { width } = useWindowDimensions();
+    const grandEcran = width >= 768;
+
     return(
-        <View style={styles.contenu}>
+        <View style={[styles.contenu_lignes, grandEcran ? styles.contenu_lignes : styles.contenu_colonnes]}>
             <View style={styles.dossiers}>
                 <View style={styles.dossier}>
                     {Object.keys(donnees).map((nom) => (
@@ -71,14 +74,18 @@ function Dossier()
 export default Dossier
 
 const styles = StyleSheet.create({
-    contenu: {
+    contenu_lignes: {
         height: '100%',
         flexDirection: 'row',
         backgroundColor: '#f3e5f8'
     },
+    contenu_colonnes: {
+        flexDirection: 'column-reverse',
+        backgroundColor: '#f3e5f8'
+    },
     dossiers: {
         flex: 1,
-        flexDirection: 'row'
+        flexDirection: 'row',
     },
     dossier: {
         borderEndWidth: 3,
@@ -88,10 +95,12 @@ const styles = StyleSheet.create({
     fiches1: {
         height: '10%',
         justifyContent: 'center',
+        padding: 5,
     },
     fiches2: {
         height: '10%',
         justifyContent: 'center',
+        padding: 5,
     },
     image: {
         flex: 1,

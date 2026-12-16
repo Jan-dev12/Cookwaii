@@ -1,8 +1,18 @@
 import { StyleSheet, Text, View, Pressable } from 'react-native';
-import { router } from 'expo-router';
+import { router, usePathname } from 'expo-router';
+
+const TITRES: Record<string, string> = {
+  '/': 'Cookwaii',
+  '/new': 'Nouvelle page',
+  '/dossier': 'Dossier',
+  '/parametre': 'Paramètres',
+};
 
 function header()
 {
+  const pathname = usePathname();
+  const titre = TITRES[pathname] ?? 'Cookwaii';
+
   return(
       <View style={styles.header}>
           <Pressable onPress={() => router.push('/')}>
@@ -10,8 +20,8 @@ function header()
                       <Text>Accueil</Text>
                   </View>
               </Pressable>
-          <Text style={styles.title}>Cookwaii</Text>
-          <Text>Thème</Text>
+          <Text style={styles.title}>{titre}</Text>
+          <Text style={{ opacity: 0 }}>Thème</Text>
       </View>
   );
 }
@@ -24,11 +34,12 @@ const styles = StyleSheet.create({
     justifyContent: 'space-around',
     borderBottomWidth: 3,
     borderBottomColor: '#DE9DD1',
-    padding: 30,
+    padding: 10,
     alignItems: 'center'
   },
   title: {
-    padding: 10,
-    fontSize: 20,
+    padding: 5,
+    fontSize: 30,
+    fontFamily: 'CherryBombOne_400Regular',
   }
 });

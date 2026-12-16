@@ -1,12 +1,17 @@
 import { Stack } from 'expo-router';
 import { View, StyleSheet } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
+import { useFonts, CherryBombOne_400Regular } from '@expo-google-fonts/cherry-bomb-one';
 
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 
 function Layout() 
 {
+  const [chargee] = useFonts({ CherryBombOne_400Regular });
+
+  if (!chargee) return null;
+  
   return (
     
     <View style={styles.container}>
@@ -16,6 +21,7 @@ function Layout()
         <Stack
           screenOptions={{
             headerShown: false,
+            contentStyle: { backgroundColor: '#f3e5f8' },
           }}
         />
       </View>
@@ -40,6 +46,5 @@ const styles = StyleSheet.create({
   },
   content: {
     flex: 1,
-    
   }
 });
