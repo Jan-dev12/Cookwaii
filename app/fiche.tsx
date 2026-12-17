@@ -46,15 +46,15 @@ function FichePage()
                 <View style={[styles_header.header_lignes, grandEcran ? styles_header.header_lignes : styles_header.header_colonnes]}>
                     <View style={[styles_header.titres_lignes, grandEcran ? styles_header.titres_lignes : styles_header.titres_colonnes]}>
                         <View style={styles_header.titre}>
-                            <Text style={styles_contenu.champ} >Titre de la fiche</Text>
+                            <Text style={styles_contenu.champ} >{fiche.nom}</Text>
                         </View>
                         <View style={styles_header.titre}>
-                            <Text style={styles_contenu.champ} >Dossier</Text>
+                            <Text style={styles_contenu.champ} >{fiche.dossier}</Text>
                         </View>
                     </View>
                     <View style={[styles_header.icones_lignes, grandEcran ? styles_header.icones_lignes : styles_header.icones_colonnes]}>
                         <View style={styles_header.icone}>
-                            <Text>icone</Text>
+                            <Text>{fiche.icone}</Text>
                             <View style={styles_header.favori}>
                                 <Text style={{ opacity: 0 }}>favori</Text>
                             </View>
@@ -285,7 +285,6 @@ const styles_contenu = StyleSheet.create({
     },
     champ: {
         padding: 6,
-        borderWidth: 1,
     },
     contenus: {
         alignItems: 'center',

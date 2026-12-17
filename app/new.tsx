@@ -1,4 +1,6 @@
-import { useWindowDimensions, StyleSheet, Text, View, Pressable, ScrollView, TextInput } from 'react-native';
+import { useWindowDimensions, StyleSheet, View, Pressable, ScrollView } from 'react-native';
+import Text from '../components/Texte';
+import TextInput from '../components/ChampTexte';
 import { useState, useEffect } from 'react';
 import { router, useLocalSearchParams } from 'expo-router';
 
@@ -152,6 +154,7 @@ function New()
                             <View style={[styles_contenu.page]} key={index}>
                                 <Text>{index + 1}.</Text>
                                 <TextInput
+                                    multiline={true}
                                     style={styles_contenu.champ_ligne}
                                     value={item}
                                     onChangeText={(t) => modifier(etapes, setetapes, index, t)}
@@ -189,6 +192,7 @@ function New()
                             <View style={[styles_contenu.page]} key={index}>
                                 <Text>. </Text>
                                 <TextInput
+                                    multiline={true}
                                     style={styles_contenu.champ_ligne}
                                     value={item}
                                     onChangeText={(t) => modifier(astuces, setastuces, index, t)}
@@ -333,7 +337,7 @@ const styles_contenu = StyleSheet.create({
     },
     champ: {
         padding: 6,
-        borderWidth: 1,
+        width: '100%'
     },
     contenus: {
         alignItems: 'center',

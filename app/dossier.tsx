@@ -79,7 +79,6 @@ function Dossier()
                     }
                 >
                     <Text>{ficheChoisie?.icone ?? ''}</Text>
-                    <Text>{ficheChoisie?.nom ?? 'image'}</Text>
                 </Pressable>
             </View>
         </View>

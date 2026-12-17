@@ -1,4 +1,5 @@
-import { Pressable, Text, View, StyleSheet, Linking } from 'react-native';
+import { Pressable, View, StyleSheet, Linking } from 'react-native';
+import Text from '../components/Texte';
 import { router } from 'expo-router';
 import Constants from 'expo-constants';
 

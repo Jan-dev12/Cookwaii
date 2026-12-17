@@ -1,4 +1,5 @@
-import { useWindowDimensions, Pressable, Text, View, StyleSheet } from 'react-native';
+import { useWindowDimensions, Pressable, View, StyleSheet } from 'react-native';
+import Text from '../components/Texte';
 import { router } from 'expo-router';
 import { sauvegarderFiche, listerFiches } from '../services/stockage';
 
