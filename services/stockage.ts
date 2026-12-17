@@ -1,14 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-
-export type Fiche = {
-  id: string;
-  nom: string;
-  dossier: string;
-  icone?: string;
-  ingredients: string[];
-  etapes: string[];
-  astuces: string[];
-};
+import type { Fiche } from './types'
+export type { Fiche };
 
 const CLE = 'fiches';
 
