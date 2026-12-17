@@ -8,7 +8,8 @@ function Dossier()
 {
     const [fiches, setFiches] = useState<Fiche[]>([]);
     const [selection, setSelection] = useState<string | null>(null);      
-    const [ficheChoisie, setFicheChoisie] = useState<Fiche | null>(null);
+    const [ficheId, setFicheId] = useState<string | null>(null);
+    
 
     useFocusEffect(
     useCallback(() => {
@@ -17,11 +18,13 @@ function Dossier()
     );
 
     const dossiers = [...new Set(fiches.map((f) => f.dossier))];
+    const selectionValide = selection !== null && dossiers.includes(selection);
     const contenu = fiches.filter((f) => f.dossier === selection);
+    const ficheChoisie = fiches.find((f) => f.id === ficheId) ?? null; 
 
     const choisirDossier = (nom: string) => {
         setSelection(nom);
-        setFicheChoisie(null);
+        setFicheId(null);
     };
 
     const { width } = useWindowDimensions();
@@ -30,7 +33,7 @@ function Dossier()
     return(
         <View style={[styles.contenu_lignes, grandEcran ? styles.contenu_lignes : styles.contenu_colonnes]}>
             <View style={styles.dossiers}>
-                <ScrollView style={styles.dossier}>
+                <ScrollView style={[styles.dossier_lignes, grandEcran ? styles.dossier_lignes : styles.dossier_colonnes]}>
                     {dossiers.length === 0 ? (
                         <Text style={styles.vide}>Aucune fiche pour l'instant</Text>
                     ) : (
@@ -46,15 +49,15 @@ function Dossier()
                     )}
                 </ScrollView>
 
-                <ScrollView style={styles.dossier}>
-                    {selection === null ? (
+                <ScrollView style={[styles.dossier_lignes, grandEcran ? styles.dossier_lignes : styles.dossier_colonnes]}>
+                    {!selectionValide ? (
                         <Text style={styles.vide}>Choisis un dossier</Text>
                     ) : (
                         contenu.map((f) => (
                             <Pressable
                                 key={f.id}
                                 style={[styles.fiches2, ficheChoisie?.id === f.id && styles.actif]}
-                                onPress={() => setFicheChoisie(f)}
+                                onPress={() => setFicheId(f.id)}
                             >
                                 <Text>{f.nom}</Text>
                             </Pressable>
@@ -92,20 +95,28 @@ const styles = StyleSheet.create({
     contenu_lignes: {
         height: '100%',
         flexDirection: 'row',
-        backgroundColor: '#f3e5f8'
+        backgroundColor: '#f3e5f8',
     },
     contenu_colonnes: {
         flexDirection: 'column-reverse',
-        backgroundColor: '#f3e5f8'
+        backgroundColor: '#f3e5f8',
     },
     dossiers: {
         flex: 1,
         flexDirection: 'row',
     },
-    dossier: {
+    dossier_lignes: {
         borderEndWidth: 3,
         flex: 1,
         borderColor: '#dda4d3',
+        
+    },
+    dossier_colonnes: {
+        borderTopWidth: 3,
+        borderRightWidth: 3,
+        flex: 1,
+        borderColor: '#dda4d3',
+        
     },
     fiches1: {
         height: 60,

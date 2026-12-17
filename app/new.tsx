@@ -1,8 +1,8 @@
 import { useWindowDimensions, StyleSheet, Text, View, Pressable, ScrollView, TextInput } from 'react-native';
-import { useState } from 'react';
-import { router } from 'expo-router';
+import { useState, useEffect } from 'react';
+import { router, useLocalSearchParams } from 'expo-router';
 
-import { sauvegarderFiche } from '../services/stockage';
+import { sauvegarderFiche, listerFiches } from '../services/stockage';
 
 function New()
 {
@@ -17,10 +17,25 @@ function New()
     const [choix, setChoix] = useState<string>('vide');
     const cubes = ['1', '2', '3', '4', '5'];
 
+    const { id } = useLocalSearchParams<{ id?: string }>();
+
+    useEffect(() => {
+        if (!id) return;
+        listerFiches().then((liste) => {
+            const f = liste.find((x) => x.id === id);
+            if (!f) return;
+            setNom(f.nom);
+            setDossier(f.dossier);
+            setChoix(f.icone ?? 'vide');
+            setingredient(f.ingredients.length ? f.ingredients : ['']);
+            setetapes(f.etapes.length ? f.etapes : ['']);
+            setastuces(f.astuces);
+        });
+    }, [id]);
+
     const { width } = useWindowDimensions();
     const grandEcran = width >= 768;
 
-    // modifie une ligne d'une liste
     const modifier = (liste: string[], setListe: (l: string[]) => void, index: number, texte: string) => {
     const copie = [...liste];
     copie[index] = texte;
@@ -28,25 +43,30 @@ function New()
     };
 
     const valider = async () => {
-    if (nom.trim() === '') {
-        setErreur('Donne un nom à la fiche');
-        return;
+        if (nom.trim() === '') {
+            setErreur('Donne un nom à la fiche');
+            return;
+        }
+        setErreur('');
+
+        await sauvegarderFiche({
+            id: id ?? Date.now().toString(), 
+            nom: nom.trim(),
+            dossier: dossier.trim() || 'Sans dossier',
+            icone: choix,
+            ingredients: ingredient.filter((x) => x.trim() !== ''),
+            etapes: etapes.filter((x) => x.trim() !== ''),
+            astuces: astuces.filter((x) => x.trim() !== ''),
+        });
+
+        if (id) {
+            // modification : on referme le formulaire et on retombe sur la fiche déjà ouverte
+            if (router.canGoBack()) router.back();
+            else router.replace({ pathname: '/fiche', params: { id } });
+        } else {
+        router.replace('/dossier');
+        }
     }
-    setErreur('');
-
-    await sauvegarderFiche({
-        id: Date.now().toString(),
-        nom: nom.trim(),
-        dossier: dossier.trim() || 'Sans dossier',
-        icone: choix,
-        ingredients: ingredient.filter((x) => x.trim() !== ''),
-        etapes: etapes.filter((x) => x.trim() !== ''),
-        astuces: astuces.filter((x) => x.trim() !== ''),
-    });
-
-    router.replace('/dossier');
-    };
-
     return(
         <ScrollView style= {styles_header.generals} contentContainerStyle={{ padding: 16 }}>
         <View style= {styles_header.general}>
