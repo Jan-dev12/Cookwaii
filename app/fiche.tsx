@@ -89,29 +89,29 @@ function FichePage()
                     </>
                 )}
 
-                <View style={styles.boutons}>
-                    <Pressable style={[styles.bouton_lignes, grandEcran ? styles.bouton_lignes : styles.bouton_colonnes]} onPress={retour}>
+                <View style={[styles.boutons]}>
+                    <Pressable style={({ pressed }) => [styles.bouton_lignes, grandEcran ? styles.bouton_lignes : styles.bouton_colonnes, pressed && styles.bouton_enfonce]} onPress={retour}>
                         <Text>Retour</Text>
                     </Pressable>
 
                     {confirmer ? (
                         <>
-                            <Pressable style={[styles.bouton_lignes, grandEcran ? styles.bouton_lignes : styles.bouton_colonnes]} onPress={supprimer}>
+                            <Pressable style={({ pressed }) => [styles.bouton_lignes, grandEcran ? styles.bouton_lignes : styles.bouton_colonnes, pressed && styles.bouton_enfonce]} onPress={supprimer}>
                                 <Text>Confirmer</Text>
                             </Pressable>
-                            <Pressable style={[styles.bouton_lignes, grandEcran ? styles.bouton_lignes : styles.bouton_colonnes]} onPress={() => setConfirmer(false)}>
+                            <Pressable style={({ pressed }) => [styles.bouton_lignes, grandEcran ? styles.bouton_lignes : styles.bouton_colonnes, pressed && styles.bouton_enfonce]} onPress={() => setConfirmer(false)}>
                                 <Text>Annuler</Text>
                             </Pressable>
                         </>
                     ) : (
                         <>
                             <Pressable
-                                style={[styles.bouton_lignes, grandEcran ? styles.bouton_lignes : styles.bouton_colonnes]}
+                                style={({ pressed }) => [styles.bouton_lignes, grandEcran ? styles.bouton_lignes : styles.bouton_colonnes, pressed && styles.bouton_enfonce]}
                                 onPress={() => router.push({ pathname: '/new', params: { id: fiche.id } })}
                             >
                                 <Text>Modifier</Text>
                             </Pressable>
-                            <Pressable style={[styles.bouton_lignes, grandEcran ? styles.bouton_lignes : styles.bouton_colonnes]} onPress={() => setConfirmer(true)}>
+                            <Pressable style={({ pressed }) => [styles.bouton_lignes, grandEcran ? styles.bouton_lignes : styles.bouton_colonnes, pressed && styles.bouton_enfonce]} onPress={() => setConfirmer(true)}>
                                 <Text>Supprimer</Text>
                             </Pressable>
                         </>
@@ -173,14 +173,20 @@ const styles = StyleSheet.create({
         justifyContent: 'center',
         width: 100,
         height: 30,
-        backgroundColor: '#DE9DD1',
+        backgroundColor: '#f3e5f8',
+        boxShadow: '6px 6px 12px #cfc2dc, -6px -6px 12px #ffffff',
+        borderRadius: 15,
     },
     bouton_colonnes: {
         alignItems: 'center',
         justifyContent: 'center',
         width: 80,
         height: 50,
-        backgroundColor: '#DE9DD1',
+        backgroundColor: '#f3e5f8',
+        boxShadow: '6px 6px 12px #cfc2dc, -6px -6px 12px #ffffff',
+    },
+    bouton_enfonce: {
+        boxShadow: 'inset 4px 4px 8px #cfc2dc, inset -4px -4px 8px #ffffff',
     },
 })
 
@@ -215,11 +221,12 @@ const styles_header = StyleSheet.create({
         borderBottomWidth: 1,
     },
     icone: {
-        borderWidth: 1,
         width: 200,
         height: 200,
         justifyContent: 'center',
-        alignItems: 'center'
+        alignItems: 'center',
+        borderRadius: 15,
+        boxShadow: 'inset 4px 4px 8px #cfc2dc, inset -4px -4px 8px #ffffff',
     },
     icones_lignes: {
         flexDirection: 'row-reverse',

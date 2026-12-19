@@ -1,8 +1,9 @@
-import { useWindowDimensions, StyleSheet, View, Pressable, ScrollView } from 'react-native';
+import { useWindowDimensions, StyleSheet, View, Pressable, ScrollView, Image } from 'react-native';
 import Text from '../components/Texte';
 import TextInput from '../components/ChampTexte';
 import { useState, useEffect } from 'react';
 import { router, useLocalSearchParams } from 'expo-router';
+import { ICONES, imageIcone } from '../constants/icones';
 
 import { sauvegarderFiche, listerFiches } from '../services/stockage';
 
@@ -16,8 +17,7 @@ function New()
     const [etapes, setetapes] = useState<string[]>([]);
     const [astuces, setastuces] = useState<string[]>([]);
 
-    const [choix, setChoix] = useState<string>('vide');
-    const cubes = ['1', '2', '3', '4', '5'];
+    const [choix, setChoix] = useState<string>('');
 
     const { id } = useLocalSearchParams<{ id?: string }>();
 
@@ -47,6 +47,14 @@ function New()
     const valider = async () => {
         if (nom.trim() === '') {
             setErreur('Donne un nom à la fiche');
+            return;
+        }
+        if (dossier.trim() === '') {
+            setErreur('Indique un dossier');
+            return;
+        }
+        if (choix.trim() === '') {
+            setErreur('Choisie une icone');
             return;
         }
         setErreur('');
@@ -83,7 +91,11 @@ function New()
                 </View>
                 <View style={[styles_header.icones_lignes, grandEcran ? styles_header.icones_lignes : styles_header.icones_colonnes]}>
                     <View style={styles_header.icone}>
-                        <Text>{choix}</Text>
+                        {imageIcone(choix) ? (
+                            <Image source={imageIcone(choix)} style={styles_header.cube_image} resizeMode="contain" />
+                        ) : (
+                            <Text>{choix}</Text>
+                        )}
                         <View style={styles_header.favori}>
                             <Text style={{ opacity: 0 }}>favori</Text>
                         </View>
@@ -92,13 +104,13 @@ function New()
                 <View style= {[styles_header.listes_lignes, grandEcran ? styles_header.listes_lignes : styles_header.listes_colonnes]}>
                     <View style= {styles_header.liste}>
                         <View style= {styles_header.cubes}>
-                            {cubes.map((c) => (
+                            {ICONES.map((ic) => (
                                 <Pressable
-                                    key={c}
-                                    style={[styles_header.cube, choix === c && styles_header.actif]}
-                                    onPress={() => setChoix(c)}
+                                    key={ic.id}
+                                    style={[styles_header.cube, choix === ic.id && styles_header.actif]}
+                                    onPress={() => setChoix(ic.id)}
                                 >
-                                    <Text>{c}</Text>
+                                    <Image source={ic.image} style={styles_header.cube_image} resizeMode="contain" />
                                 </Pressable>
                             ))}
                         </View>
@@ -125,14 +137,16 @@ function New()
                             </View>
                         ))}
                         <View style= {[styles_contenu.boutons_lignes, grandEcran ? styles_contenu.boutons_lignes : styles_contenu.boutons_colonnes]}>
+                        
                             <Pressable 
-                                style= {styles_contenu.bouton} 
+                                style={({ pressed }) => [styles_contenu.bouton, pressed && styles_contenu.bouton_enfonce]} 
                                 onPress={() => setingredient([...ingredient, ''])}
                             >
+                                
                                 <Text>+</Text>
                             </Pressable>
                             <Pressable 
-                                style= {styles_contenu.bouton} 
+                                style={({ pressed }) => [styles_contenu.bouton, pressed && styles_contenu.bouton_enfonce]} 
                                 onPress={() => setingredient(ingredient.slice(0, -1))}
                             >
                                 <Text>-</Text>
@@ -164,13 +178,13 @@ function New()
                         ))}
                         <View style= {styles_contenu.boutons_lignes}>
                             <Pressable 
-                                style= {styles_contenu.bouton} 
+                                style={({ pressed }) => [styles_contenu.bouton, pressed && styles_contenu.bouton_enfonce]} 
                                 onPress={() => setetapes([...etapes, ''])}
                             >
                                 <Text>+</Text>
                             </Pressable>
                             <Pressable 
-                                style= {styles_contenu.bouton} 
+                                style={({ pressed }) => [styles_contenu.bouton, pressed && styles_contenu.bouton_enfonce]} 
                                 onPress={() => setetapes(etapes.slice(0, -1))}
                             >
                                 <Text>-</Text>
@@ -202,13 +216,13 @@ function New()
                         ))}
                         <View style= {styles_contenu.boutons_lignes}>
                             <Pressable 
-                                style= {styles_contenu.bouton} 
+                                style={({ pressed }) => [styles_contenu.bouton, pressed && styles_contenu.bouton_enfonce]} 
                                 onPress={() => setastuces([...astuces, ''])}
                             >
                                 <Text>+</Text>
                             </Pressable>
                             <Pressable 
-                                style= {styles_contenu.bouton} 
+                                style={({ pressed }) => [styles_contenu.bouton, pressed && styles_contenu.bouton_enfonce]} 
                                 onPress={() => setastuces(astuces.slice(0, -1))}
                             >
                                 <Text>-</Text>
@@ -221,10 +235,10 @@ function New()
 
             {erreur !== '' && <Text style={{ color: 'red', textAlign: 'center' }}>{erreur}</Text>}
             <View style={styles_contenu.boutons_lignes}>
-                <Pressable style= {styles_contenu.bouton} onPress={() => router.push('/')}>
+                <Pressable style={({ pressed }) => [styles_contenu.bouton, pressed && styles_contenu.bouton_enfonce]} onPress={() => router.push('/')}>
                     <Text>X</Text>
                 </Pressable>
-                <Pressable style= {styles_contenu.bouton} onPress={valider}>
+                <Pressable style={({ pressed }) => [styles_contenu.bouton, pressed && styles_contenu.bouton_enfonce]} onPress={valider}>
                     <Text>O</Text>
                 </Pressable>
             </View>
@@ -241,7 +255,8 @@ const styles_header = StyleSheet.create({
         backgroundColor: '#f3e5f8',
     },
     general: {
-        backgroundColor: '#F0E9F8'
+        backgroundColor: '#F0E9F8',
+        borderRadius: 15,
     },
     header_lignes: {
         flexDirection: 'row',
@@ -267,11 +282,13 @@ const styles_header = StyleSheet.create({
         borderBottomWidth: 1,
     },
     icone: {
-        borderWidth: 1,
         width: 200,
         height: 200,
         justifyContent: 'center',
-        alignItems: 'center'
+        alignItems: 'center',
+        borderRadius: 15,
+        backgroundColor: '#f3e5f8',
+        boxShadow: 'inset 4px 4px 8px #cfc2dc, inset -4px -4px 8px #ffffff',
     },
     icones_lignes: {
         flexDirection: 'row-reverse',
@@ -318,6 +335,10 @@ const styles_header = StyleSheet.create({
         alignItems: 'center',
         justifyContent: 'center',
     },
+    cube_image: {
+        width: '70%',
+        height: '70%',
+    },
     actif: {
         backgroundColor: '#E8D9F7'
     },
@@ -357,7 +378,12 @@ const styles_contenu = StyleSheet.create({
         width: 100,
         height: 30,
         justifyContent: 'center',
-        backgroundColor: '#DE9DD1',
+        borderRadius: 15,
+        backgroundColor: '#f3e5f8',
+        boxShadow: '6px 6px 12px #cfc2dc, -6px -6px 12px #ffffff',
+    },
+    bouton_enfonce: {
+        boxShadow: 'inset 4px 4px 8px #cfc2dc, inset -4px -4px 8px #ffffff',
     },
     boutons_lignes: {
         flexDirection: 'row',

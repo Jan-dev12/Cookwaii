@@ -26,9 +26,15 @@ function Layout()
         <Stack
           screenOptions={{
             headerShown: false,
-            contentStyle: { backgroundColor: '#f3e5f8' },
+            contentStyle: { backgroundColor: '#e8d9f7' },
           }}
-        />
+        >
+          <Stack.Screen name="new" options={{ animation: 'slide_from_left' }} />
+          <Stack.Screen name="parametre" options={{ animation: 'slide_from_bottom' }} />
+          <Stack.Screen name="dossier" options={{ animation: 'slide_from_right' }} />
+          <Stack.Screen name="index" options={{ animation: 'fade' }} />
+          <Stack.Screen name="fiche" options={{ animation: 'slide_from_right' }} />
+        </Stack>
       </View>
 
       <Footer />

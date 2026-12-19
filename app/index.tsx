@@ -1,4 +1,4 @@
-import { useWindowDimensions, Pressable, View, StyleSheet } from 'react-native';
+import { useWindowDimensions, Pressable, View, StyleSheet, Image } from 'react-native';
 import Text from '../components/Texte';
 import { router } from 'expo-router';
 import { sauvegarderFiche, listerFiches } from '../services/stockage';
@@ -12,36 +12,48 @@ function Home()
     <View style ={styles.home}>
 
       <View style={styles.slogan}>
-          <Text>slogan</Text>
+        <Image
+          source={require('../assets/nuage_slogan.png')}
+          style={styles.nuage}
+          resizeMode="cover"
+        />
+        <Text style={styles.slogan_texte}>Coucou ^^</Text>
+        <Text style={styles.slogan_texte}>Quelle recette allons-nous consulter aujourd'hui ?</Text>
       </View>
       
       <View style={[styles.liste_ligne, grandEcran ? styles.liste_ligne : styles.liste_colonne]}>
         
-        <Pressable 
-          style={[styles.item_ligne, grandEcran ? styles.item_ligne : styles.item_colonne]} 
+        <Pressable
+          style={[styles.item_ligne, grandEcran ? styles.item_ligne : styles.item_colonne]}
           onPress={() => router.push('/new')}
         >
-            <View style={styles.icone}>    
-                <Text>newPage</Text>
+          {({ pressed }) => (
+            <View style={[styles.icone, pressed && styles.icone_enfonce]}>
+              <Text>newPage</Text>
             </View>
+          )}
         </Pressable>
 
         <Pressable 
           style={[styles.item_ligne, grandEcran ? styles.item_ligne : styles.item_colonne]} 
           onPress={() => router.push('/dossier')}
         >
-            <View style={styles.icone}>
-                <Text>dossier</Text>
+          {({ pressed }) => (
+            <View style={[styles.icone, pressed && styles.icone_enfonce]}>
+              <Text>dossier</Text>
             </View>
+          )}
         </Pressable>
 
         <Pressable 
           style={[styles.item_ligne, grandEcran ? styles.item_ligne : styles.item_colonne]} 
           onPress={() => router.push('/parametre')}
         >
-            <View style={styles.icone}>
-                <Text>parametres</Text>
+          {({ pressed }) => (
+            <View style={[styles.icone, pressed && styles.icone_enfonce]}>
+              <Text>parametres</Text>
             </View>
+          )}
         </Pressable>
 
       </View>
@@ -54,12 +66,25 @@ export default Home
 const styles = StyleSheet.create({
   home: {
     backgroundColor: '#f3e5f8',
-    height: '100%',
+    height: '97%',
+    width: '95%',
+    margin: 10,
+    borderRadius: 15,
+    justifyContent: 'center',
+    alignSelf: 'center'
   },
   slogan: {
     alignItems: 'center',
     height: 200,
     justifyContent: 'center',
+  },
+  slogan_texte: {
+    textAlign: 'center',
+  },
+  nuage: {
+    width: 300,
+    height: 200,
+    position: 'absolute',
   },
   liste_ligne: {
     flexDirection: 'row',
@@ -71,7 +96,7 @@ const styles = StyleSheet.create({
     height: '60%'
   },
   item_ligne: {
-    width: '20%'
+    width: '20%',
     
   },
   item_colonne: {
@@ -82,6 +107,11 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     aspectRatio: 1,
-    backgroundColor: '#DE9DD1'
+    borderRadius: 16,
+    backgroundColor: '#f3e5f8',
+    boxShadow: '6px 6px 12px #cfc2dc, -6px -6px 12px #ffffff',
   },
+  icone_enfonce: {
+    boxShadow: 'inset 4px 4px 8px #cfc2dc, inset -4px -4px 8px #ffffff',
+  }
 });

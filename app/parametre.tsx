@@ -1,4 +1,4 @@
-import { Pressable, View, StyleSheet, Linking } from 'react-native';
+import { Pressable, View, StyleSheet, Linking, Image } from 'react-native';
 import Text from '../components/Texte';
 import { router } from 'expo-router';
 import Constants from 'expo-constants';
@@ -10,7 +10,10 @@ function Parametre()
     return(
         <View style={styles.parametre}>
             <View style={styles.logo}>
-                <Text>logo</Text>
+                <Image
+                    source={require('../assets/icone_sans_fond.png')}
+                    style={styles.icone}
+                />
             </View>
 
             <Text style={styles.nom}>Cookwaii</Text>
@@ -39,21 +42,25 @@ const styles = StyleSheet.create({
         justifyContent: 'center',
         alignItems: 'center',
         marginVertical: 100,
-        borderWidth: 1,
         width: '50%',
         left: '25%',
         alignContent: 'center',
         padding: 10,
-        backgroundColor: '#DE9DD1',
+        backgroundColor: '#e8d9f7',
         borderRadius: 10,
+        boxShadow: '6px 6px 12px #cfc2dc, -6px -6px 12px #ffffff',
+
     },
     logo: {
-        width: 80, 
-        height: 80, 
-        borderWidth: 1,
         alignItems: 'center', 
         justifyContent: 'center', 
         marginBottom: 16,
+        borderRadius: 15,
+        boxShadow: 'inset 4px 4px 8px #cfc2dc, inset -4px -4px 8px #ffffff',
+    },
+    icone: {
+        width: 100,
+        height: 100,
     },
     nom: { 
         fontSize: 24, 

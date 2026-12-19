@@ -1,6 +1,8 @@
-import { useWindowDimensions, Pressable, Text, View, StyleSheet, ScrollView } from 'react-native';
+import { useWindowDimensions, Pressable, View, StyleSheet, ScrollView, Image } from 'react-native';
+import Text from '../components/Texte';
 import { useState, useCallback } from 'react';
 import { router, useFocusEffect } from 'expo-router';
+import { imageIcone } from '../constants/icones';
 
 import { listerFiches, Fiche } from '../services/stockage';
 
@@ -78,7 +80,15 @@ function Dossier()
                         })
                     }
                 >
-                    <Text>{ficheChoisie?.icone ?? ''}</Text>
+                    {imageIcone(ficheChoisie?.icone) ? (
+                        <Image
+                            source={imageIcone(ficheChoisie?.icone)}
+                            style={styles.icone_fiche}
+                            resizeMode="contain"
+                        />
+                    ) : (
+                        <Text>image</Text>
+                    )}
                 </Pressable>
             </View>
         </View>
@@ -88,6 +98,10 @@ function Dossier()
 export default Dossier
 
 const styles = StyleSheet.create({
+    icone_fiche: {
+        width: '60%',
+        height: '60%',
+    },
     vide: {
         padding: 12,
     },
@@ -133,13 +147,16 @@ const styles = StyleSheet.create({
         alignItems: 'center',
     },
     photo: {
-        backgroundColor: '#E8D9F7',
+        backgroundColor: '#f3e5f8',
+        borderRadius: 15,
         height: '80%',
         width: '80%',
         justifyContent: 'center',
         alignItems: 'center',
+        boxShadow: '6px 6px 12px #cfc2dc, -6px -6px 12px #ffffff',
     },
     actif: {
         backgroundColor: '#E8D9F7',
+        boxShadow: 'inset 4px 4px 8px #cfc2dc, inset -4px -4px 8px #ffffff',
     },
 })
