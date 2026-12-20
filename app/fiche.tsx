@@ -1,8 +1,9 @@
 import { useState, useCallback } from 'react';
-import { View, Text, Pressable, ScrollView, StyleSheet, useWindowDimensions } from 'react-native';
+import { View, Text, Pressable, ScrollView, StyleSheet, useWindowDimensions, Image } from 'react-native';
 import { router, useLocalSearchParams, useFocusEffect } from 'expo-router';
 
 import { listerFiches, supprimerFiche, Fiche } from '../services/stockage';
+import { imageIcone } from '../constants/icones';
 
 function FichePage()
 {
@@ -54,7 +55,13 @@ function FichePage()
                     </View>
                     <View style={[styles_header.icones_lignes, grandEcran ? styles_header.icones_lignes : styles_header.icones_colonnes]}>
                         <View style={styles_header.icone}>
-                            <Text>{fiche.icone}</Text>
+                            {imageIcone(fiche.icone) && (
+                                <Image
+                                    source={imageIcone(fiche.icone)}
+                                    style={styles.icone_image}
+                                    resizeMode="contain"
+                                />
+                            )}
                             <View style={styles_header.favori}>
                                 <Text style={{ opacity: 0 }}>favori</Text>
                             </View>
@@ -125,17 +132,19 @@ function FichePage()
 export default FichePage
 
 const styles = StyleSheet.create({
+    icone_image: {
+        width: '80%',
+        height: '80%',
+    },
     general: {
         width: '90%',
     },
     fond_lignes: {
         backgroundColor: '#F0E9F8',
-        borderWidth: 1,
         marginHorizontal: '20%',
     },
     fond_colonnes: {
         backgroundColor: '#F0E9F8',
-        borderWidth: 1,
         marginHorizontal: '2%',
     },
     page: {

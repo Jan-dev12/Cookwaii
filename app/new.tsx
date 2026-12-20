@@ -17,7 +17,7 @@ function New()
     const [etapes, setetapes] = useState<string[]>([]);
     const [astuces, setastuces] = useState<string[]>([]);
 
-    const [choix, setChoix] = useState<string>('');
+    const [choix, setChoix] = useState<string>('Choisir une icone');
 
     const { id } = useLocalSearchParams<{ id?: string }>();
 
@@ -53,7 +53,7 @@ function New()
             setErreur('Indique un dossier');
             return;
         }
-        if (choix.trim() === '') {
+        if (choix.trim() === 'Choisir une icone') {
             setErreur('Choisie une icone');
             return;
         }
@@ -83,10 +83,10 @@ function New()
             <View style={[styles_header.header_lignes, grandEcran ? styles_header.header_lignes : styles_header.header_colonnes]}>
                 <View style={[styles_header.titres_lignes, grandEcran ? styles_header.titres_lignes : styles_header.titres_colonnes]}>
                     <View style={styles_header.titre}>
-                        <TextInput style={styles_contenu.champ} value={nom} onChangeText={setNom} placeholder="Titre de la fiche" />
+                        <TextInput style={styles_contenu.champ} value={nom} onChangeText={setNom} placeholder="Titre de la fiche" placeholderTextColor='#9a8aa5' />
                     </View>
                     <View style={styles_header.titre}>
-                        <TextInput style={styles_contenu.champ} value={dossier} onChangeText={setDossier} placeholder="Dossier (ex : Desserts)" />
+                        <TextInput style={styles_contenu.champ} value={dossier} onChangeText={setDossier} placeholder="Dossier (ex : Desserts)" placeholderTextColor='#9a8aa5'/>
                     </View>
                 </View>
                 <View style={[styles_header.icones_lignes, grandEcran ? styles_header.icones_lignes : styles_header.icones_colonnes]}>
@@ -133,6 +133,7 @@ function New()
                                     value={item}
                                     onChangeText={(t) => modifier(ingredient, setingredient, index, t)}
                                     placeholder={`Ingrédient ${index + 1}`}
+                                    placeholderTextColor='#9a8aa5'
                                 />
                             </View>
                         ))}
@@ -173,6 +174,7 @@ function New()
                                     value={item}
                                     onChangeText={(t) => modifier(etapes, setetapes, index, t)}
                                     placeholder={`Etapes ${index + 1}`}
+                                    placeholderTextColor='#9a8aa5'
                                 />
                             </View>
                         ))}
@@ -211,6 +213,7 @@ function New()
                                     value={item}
                                     onChangeText={(t) => modifier(astuces, setastuces, index, t)}
                                     placeholder={`Astuces ${index + 1}`}
+                                    placeholderTextColor='#9a8aa5'
                                 />
                             </View>
                         ))}

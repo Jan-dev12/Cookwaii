@@ -86,9 +86,7 @@ function Dossier()
                             style={styles.icone_fiche}
                             resizeMode="contain"
                         />
-                    ) : (
-                        <Text>image</Text>
-                    )}
+                    ) : null}
                 </Pressable>
             </View>
         </View>
