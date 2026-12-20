@@ -1,4 +1,4 @@
-import { useWindowDimensions, StyleSheet, View, Pressable, ScrollView, Image } from 'react-native';
+import { useWindowDimensions, StyleSheet, View, Pressable, ScrollView, Image, KeyboardAvoidingView } from 'react-native';
 import Text from '../components/Texte';
 import TextInput from '../components/ChampTexte';
 import { useState, useEffect } from 'react';
@@ -78,176 +78,179 @@ function New()
         }
     }
     return(
-        <ScrollView style= {styles_header.generals} contentContainerStyle={{ padding: 16 }}>
-        <View style= {styles_header.general}>
-            <View style={[styles_header.header_lignes, grandEcran ? styles_header.header_lignes : styles_header.header_colonnes]}>
-                <View style={[styles_header.titres_lignes, grandEcran ? styles_header.titres_lignes : styles_header.titres_colonnes]}>
-                    <View style={styles_header.titre}>
-                        <TextInput style={styles_contenu.champ} value={nom} onChangeText={setNom} placeholder="Titre de la fiche" placeholderTextColor='#9a8aa5' />
+        <KeyboardAvoidingView style={{ flex: 1 }} behavior="padding" keyboardVerticalOffset={0}>
+            <ScrollView style= {styles_header.generals} contentContainerStyle={{ padding: 16 }}>
+            <View style= {styles_header.general}>
+                <View style={[styles_header.header_lignes, grandEcran ? styles_header.header_lignes : styles_header.header_colonnes]}>
+                    <View style={[styles_header.titres_lignes, grandEcran ? styles_header.titres_lignes : styles_header.titres_colonnes]}>
+                        <View style={styles_header.titre}>
+                            <TextInput style={styles_contenu.champ} value={nom} onChangeText={setNom} placeholder="Titre de la fiche" placeholderTextColor='#9a8aa5' />
+                        </View>
+                        <View style={styles_header.titre}>
+                            <TextInput style={styles_contenu.champ} value={dossier} onChangeText={setDossier} placeholder="Dossier (ex : Desserts)" placeholderTextColor='#9a8aa5'/>
+                        </View>
                     </View>
-                    <View style={styles_header.titre}>
-                        <TextInput style={styles_contenu.champ} value={dossier} onChangeText={setDossier} placeholder="Dossier (ex : Desserts)" placeholderTextColor='#9a8aa5'/>
+                    <View style={[styles_header.icones_lignes, grandEcran ? styles_header.icones_lignes : styles_header.icones_colonnes]}>
+                        <View style={styles_header.icone}>
+                            {imageIcone(choix) ? (
+                                <Image source={imageIcone(choix)} style={styles_header.cube_image} resizeMode="contain" />
+                            ) : (
+                                <Text>{choix}</Text>
+                            )}
+                            <View style={styles_header.favori}>
+                                <Text style={{ opacity: 0 }}>favori</Text>
+                            </View>
+                        </View>
                     </View>
-                </View>
-                <View style={[styles_header.icones_lignes, grandEcran ? styles_header.icones_lignes : styles_header.icones_colonnes]}>
-                    <View style={styles_header.icone}>
-                        {imageIcone(choix) ? (
-                            <Image source={imageIcone(choix)} style={styles_header.cube_image} resizeMode="contain" />
-                        ) : (
-                            <Text>{choix}</Text>
-                        )}
-                        <View style={styles_header.favori}>
-                            <Text style={{ opacity: 0 }}>favori</Text>
+                    <View style= {[styles_header.listes_lignes, grandEcran ? styles_header.listes_lignes : styles_header.listes_colonnes]}>
+                        <View style= {styles_header.liste}>
+                            <View style= {styles_header.cubes}>
+                                {ICONES.map((ic) => (
+                                    <Pressable
+                                        key={ic.id}
+                                        style={[styles_header.cube, choix === ic.id && styles_header.actif]}
+                                        onPress={() => setChoix(ic.id)}
+                                    >
+                                        <Image source={ic.image} style={styles_header.cube_image} resizeMode="contain" />
+                                    </Pressable>
+                                ))}
+                            </View>
                         </View>
                     </View>
                 </View>
-                <View style= {[styles_header.listes_lignes, grandEcran ? styles_header.listes_lignes : styles_header.listes_colonnes]}>
-                    <View style= {styles_header.liste}>
-                        <View style= {styles_header.cubes}>
-                            {ICONES.map((ic) => (
-                                <Pressable
-                                    key={ic.id}
-                                    style={[styles_header.cube, choix === ic.id && styles_header.actif]}
-                                    onPress={() => setChoix(ic.id)}
-                                >
-                                    <Image source={ic.image} style={styles_header.cube_image} resizeMode="contain" />
-                                </Pressable>
+
+                <View style={styles_contenu.contenus}>
+                <View style={[styles_contenu.contenu_lignes, grandEcran ? styles_contenu.contenu_lignes : styles_contenu.contenu_colonnes]}>
+                        <View style={styles_contenu.ligne_continue}>
+                            <Text>ingrédients</Text>
+                            <View style={styles_contenu.trait} />
+                        </View>
+                        <View style= {styles_contenu.pages}>
+                            {ingredient.map((item, index) => (
+                                <View style={[styles_contenu.page, styles_contenu.ligne_saisie]} key={index}>
+                                    <Text>. </Text>
+                                    <TextInput
+                                        style={styles_contenu.champ_ligne}
+                                        value={item}
+                                        onChangeText={(t) => modifier(ingredient, setingredient, index, t)}
+                                        placeholder={`Ingrédient ${index + 1}`}
+                                        placeholderTextColor='#9a8aa5'
+                                    />
+                                </View>
                             ))}
+                            <View style= {[styles_contenu.boutons_lignes, grandEcran ? styles_contenu.boutons_lignes : styles_contenu.boutons_colonnes]}>
+                            
+                                <Pressable 
+                                    style={({ pressed }) => [styles_contenu.bouton, pressed && styles_contenu.bouton_enfonce]} 
+                                    onPress={() => setingredient([...ingredient, ''])}
+                                >
+                                    
+                                    <Text>+</Text>
+                                </Pressable>
+                                <Pressable 
+                                    style={({ pressed }) => [styles_contenu.bouton, pressed && styles_contenu.bouton_enfonce]} 
+                                    onPress={() => setingredient(ingredient.slice(0, -1))}
+                                >
+                                    <Text>-</Text>
+                                </Pressable>
+                            </View>
                         </View>
-                    </View>
                 </View>
-            </View>
+                
+                </View>
 
-            <View style={styles_contenu.contenus}>
-               <View style={[styles_contenu.contenu_lignes, grandEcran ? styles_contenu.contenu_lignes : styles_contenu.contenu_colonnes]}>
-                    <View style={styles_contenu.ligne_continue}>
-                        <Text>ingrédients</Text>
-                        <View style={styles_contenu.trait} />
-                    </View>
-                    <View style= {styles_contenu.pages}>
-                        {ingredient.map((item, index) => (
-                            <View style={[styles_contenu.page, styles_contenu.ligne_saisie]} key={index}>
-                                <Text>. </Text>
-                                <TextInput
-                                    style={styles_contenu.champ_ligne}
-                                    value={item}
-                                    onChangeText={(t) => modifier(ingredient, setingredient, index, t)}
-                                    placeholder={`Ingrédient ${index + 1}`}
-                                    placeholderTextColor='#9a8aa5'
-                                />
-                            </View>
-                        ))}
-                        <View style= {[styles_contenu.boutons_lignes, grandEcran ? styles_contenu.boutons_lignes : styles_contenu.boutons_colonnes]}>
-                        
-                            <Pressable 
-                                style={({ pressed }) => [styles_contenu.bouton, pressed && styles_contenu.bouton_enfonce]} 
-                                onPress={() => setingredient([...ingredient, ''])}
-                            >
-                                
-                                <Text>+</Text>
-                            </Pressable>
-                            <Pressable 
-                                style={({ pressed }) => [styles_contenu.bouton, pressed && styles_contenu.bouton_enfonce]} 
-                                onPress={() => setingredient(ingredient.slice(0, -1))}
-                            >
-                                <Text>-</Text>
-                            </Pressable>
+                <View style={styles_contenu.contenus}>
+                <View style={[styles_contenu.contenu_lignes, grandEcran ? styles_contenu.contenu_lignes : styles_contenu.contenu_colonnes]}>
+                        <View style={styles_contenu.ligne_continue}>
+                            <Text>étapes </Text>
+                            <View style={styles_contenu.trait} />
                         </View>
-                    </View>
-               </View>
-               
-            </View>
-
-            <View style={styles_contenu.contenus}>
-               <View style={[styles_contenu.contenu_lignes, grandEcran ? styles_contenu.contenu_lignes : styles_contenu.contenu_colonnes]}>
-                    <View style={styles_contenu.ligne_continue}>
-                        <Text>étapes </Text>
-                        <View style={styles_contenu.trait} />
-                    </View>
-                    <View style= {styles_contenu.pages}>
-                        {etapes.map((item, index) => (
-                            <View style={[styles_contenu.page]} key={index}>
-                                <Text>{index + 1}.</Text>
-                                <TextInput
-                                    multiline={true}
-                                    style={styles_contenu.champ_ligne}
-                                    value={item}
-                                    onChangeText={(t) => modifier(etapes, setetapes, index, t)}
-                                    placeholder={`Etapes ${index + 1}`}
-                                    placeholderTextColor='#9a8aa5'
-                                />
+                        <View style= {styles_contenu.pages}>
+                            {etapes.map((item, index) => (
+                                <View style={[styles_contenu.page]} key={index}>
+                                    <Text>{index + 1}.</Text>
+                                    <TextInput
+                                        multiline={true}
+                                        style={styles_contenu.champ_ligne}
+                                        value={item}
+                                        onChangeText={(t) => modifier(etapes, setetapes, index, t)}
+                                        placeholder={`Etapes ${index + 1}`}
+                                        placeholderTextColor='#9a8aa5'
+                                    />
+                                </View>
+                            ))}
+                            <View style= {styles_contenu.boutons_lignes}>
+                                <Pressable 
+                                    style={({ pressed }) => [styles_contenu.bouton, pressed && styles_contenu.bouton_enfonce]} 
+                                    onPress={() => setetapes([...etapes, ''])}
+                                >
+                                    <Text>+</Text>
+                                </Pressable>
+                                <Pressable 
+                                    style={({ pressed }) => [styles_contenu.bouton, pressed && styles_contenu.bouton_enfonce]} 
+                                    onPress={() => setetapes(etapes.slice(0, -1))}
+                                >
+                                    <Text>-</Text>
+                                </Pressable>
                             </View>
-                        ))}
-                        <View style= {styles_contenu.boutons_lignes}>
-                            <Pressable 
-                                style={({ pressed }) => [styles_contenu.bouton, pressed && styles_contenu.bouton_enfonce]} 
-                                onPress={() => setetapes([...etapes, ''])}
-                            >
-                                <Text>+</Text>
-                            </Pressable>
-                            <Pressable 
-                                style={({ pressed }) => [styles_contenu.bouton, pressed && styles_contenu.bouton_enfonce]} 
-                                onPress={() => setetapes(etapes.slice(0, -1))}
-                            >
-                                <Text>-</Text>
-                            </Pressable>
                         </View>
-                    </View>
-               </View>
-               
-            </View>
+                </View>
+                
+                </View>
 
-            <View style={styles_contenu.contenus}>
-               <View style={[styles_contenu.contenu_lignes, grandEcran ? styles_contenu.contenu_lignes : styles_contenu.contenu_colonnes]}>
-                    <View style={styles_contenu.ligne_continue}>
-                        <Text>astuces</Text>
-                        <View style={styles_contenu.trait} />
-                    </View>
-                    <View style= {styles_contenu.pages}>
-                        {astuces.map((item, index) => (
-                            <View style={[styles_contenu.page]} key={index}>
-                                <Text>. </Text>
-                                <TextInput
-                                    multiline={true}
-                                    style={styles_contenu.champ_ligne}
-                                    value={item}
-                                    onChangeText={(t) => modifier(astuces, setastuces, index, t)}
-                                    placeholder={`Astuces ${index + 1}`}
-                                    placeholderTextColor='#9a8aa5'
-                                />
+                <View style={styles_contenu.contenus}>
+                <View style={[styles_contenu.contenu_lignes, grandEcran ? styles_contenu.contenu_lignes : styles_contenu.contenu_colonnes]}>
+                        <View style={styles_contenu.ligne_continue}>
+                            <Text>astuces</Text>
+                            <View style={styles_contenu.trait} />
+                        </View>
+                        <View style= {styles_contenu.pages}>
+                            {astuces.map((item, index) => (
+                                <View style={[styles_contenu.page]} key={index}>
+                                    <Text>. </Text>
+                                    <TextInput
+                                        multiline={true}
+                                        style={styles_contenu.champ_ligne}
+                                        value={item}
+                                        onChangeText={(t) => modifier(astuces, setastuces, index, t)}
+                                        placeholder={`Astuces ${index + 1}`}
+                                        placeholderTextColor='#9a8aa5'
+                                    />
+                                </View>
+                            ))}
+                            <View style= {styles_contenu.boutons_lignes}>
+                                <Pressable 
+                                    style={({ pressed }) => [styles_contenu.bouton, pressed && styles_contenu.bouton_enfonce]} 
+                                    onPress={() => setastuces([...astuces, ''])}
+                                >
+                                    <Text>+</Text>
+                                </Pressable>
+                                <Pressable 
+                                    style={({ pressed }) => [styles_contenu.bouton, pressed && styles_contenu.bouton_enfonce]} 
+                                    onPress={() => setastuces(astuces.slice(0, -1))}
+                                >
+                                    <Text>-</Text>
+                                </Pressable>
                             </View>
-                        ))}
-                        <View style= {styles_contenu.boutons_lignes}>
-                            <Pressable 
-                                style={({ pressed }) => [styles_contenu.bouton, pressed && styles_contenu.bouton_enfonce]} 
-                                onPress={() => setastuces([...astuces, ''])}
-                            >
-                                <Text>+</Text>
-                            </Pressable>
-                            <Pressable 
-                                style={({ pressed }) => [styles_contenu.bouton, pressed && styles_contenu.bouton_enfonce]} 
-                                onPress={() => setastuces(astuces.slice(0, -1))}
-                            >
-                                <Text>-</Text>
-                            </Pressable>
                         </View>
-                    </View>
-               </View>
-               
-            </View>
+                </View>
+                
+                </View>
 
-            {erreur !== '' && <Text style={{ color: 'red', textAlign: 'center' }}>{erreur}</Text>}
-            <View style={styles_contenu.boutons_lignes}>
-                <Pressable style={({ pressed }) => [styles_contenu.bouton, pressed && styles_contenu.bouton_enfonce]} onPress={() => router.push('/')}>
-                    <Text>X</Text>
-                </Pressable>
-                <Pressable style={({ pressed }) => [styles_contenu.bouton, pressed && styles_contenu.bouton_enfonce]} onPress={valider}>
-                    <Text>O</Text>
-                </Pressable>
+                {erreur !== '' && <Text style={{ color: 'red', textAlign: 'center' }}>{erreur}</Text>}
+                <View style={styles_contenu.boutons_lignes}>
+                    <Pressable style={({ pressed }) => [styles_contenu.bouton, pressed && styles_contenu.bouton_enfonce]} onPress={() => router.push('/')}>
+                        <Text>X</Text>
+                    </Pressable>
+                    <Pressable style={({ pressed }) => [styles_contenu.bouton, pressed && styles_contenu.bouton_enfonce]} onPress={valider}>
+                        <Text>O</Text>
+                    </Pressable>
+                </View>
+                
             </View>
-            
-        </View>
-        </ScrollView>
+            </ScrollView>
+        </KeyboardAvoidingView>
+
     );
 }
 
